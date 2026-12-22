@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسوعة مفاهيم تكنولوجيا المعلومات - تانية بكالوريا</title>
+    <!-- ربط ملف التصميم CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <h1>موسوعة مفاهيم التكنولوجيا والأمن السيبراني</h1>
+            <p>مشروع تعليمي متكامل لطلاب الصف الثاني</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <h2>أهلاً بك!</h2>
+            <p>تضم هذه الصفحة 4 مفاهيم أساسية في أمن المعلومات وهندسة الحاسوب وتطوير الويب. اضغط على أي صورة لتكبيرها وقراءة التفاصيل بوضوح.</p>
+        </section>
+
+        <!-- شبكة البطاقات (الأربع صور) -->
+        <div class="cards-grid">
+            <!-- 1. بروتوكول HTTPS -->
+            <article class="card">
+                <div class="image-wrapper" onclick="openModal('images/https.jpg', '1. بروتوكول HTTPS وقفل الثقة')">
+                    <img src="images/https.jpg" alt="شرح بروتوكول HTTPS وقفل الثقة">
+                    <div class="overlay">🔍 اضغط للتكبير</div>
+                </div>
+                <div class="card-content">
+                    <h3>1. بروتوكول HTTPS وقفل الثقة</h3>
+                    <p>يقوم HTTPS بتشفير البيانات أثناء انتقالها لمنع التنصت. تذكر دائماً: علامة القفل تعني اتصالاً مشفراً، لكنها لا تضمن أن الموقع آمن أو غير مزيف!</p>
+                </div>
+            </article>
+
+            <!-- 2. مبدأ الصلاحيات الأقل -->
+            <article class="card">
+                <div class="image-wrapper" onclick="openModal('images/least-privilege.jpg', '2. مبدأ الصلاحيات الأقل في حماية ملفات المدرسة')">
+                    <img src="images/least-privilege.jpg" alt="مبدأ الصلاحيات الأقل في المدرسة">
+                    <div class="overlay">🔍 اضغط للتكبير</div>
+                </div>
+                <div class="card-content">
+                    <h3>2. مبدأ الصلاحيات الأقل (Least Privilege)</h3>
+                    <p>إعطاء كل مستخدم (مدير، معلم، طالب، ولي أمر) أقل صلاحية تكفي فقط لإنجاز مهامه، مما يحمي البيانات الحساسة من التعديل أو التسريب.</p>
+                </div>
+            </article>
+
+            <!-- 3. قانون مور وطاقة الخوادم -->
+            <article class="card">
+                <div class="image-wrapper" onclick="openModal('images/moores-law.jpg', '3. قانون مور واستهلاك طاقة الخوادم')">
+                    <img src="images/moores-law.jpg" alt="قانون مور واستهلاك طاقة الخوادم">
+                    <div class="overlay">🔍 اضغط للتكبير</div>
+                </div>
+                <div class="card-content">
+                    <h3>3. قانون مور وطاقة الخوادم</h3>
+                    <p>ينص على تضاعف عدد الترانزستورات كل سنتين تقريباً، مما أعطانا قدرات حوسبية هائلة، لكنه خلق تحدياً كبيراً في استهلاك الكهرباء وتبريد مراكز البيانات.</p>
+                </div>
+            </article>
+
+            <!-- 4. تطبيق الويب ثلاثي الطبقات -->
+            <article class="card">
+                <div class="image-wrapper" onclick="openModal('images/three-tier.jpg', '4. بنية تطبيق الويب ثلاثي الطبقات')">
+                    <img src="images/three-tier.jpg" alt="تطبيق الويب ثلاثي الطبقات">
+                    <div class="overlay">🔍 اضغط للتكبير</div>
+                </div>
+                <div class="card-content">
+                    <h3>4. تطبيق الويب ثلاثي الطبقات</h3>
+                    <p>يقسم تطبيقات الويب الحديثة إلى 3 طبقات منفصلة: طبقة العرض (واجهة المستخدم)، طبقة التطبيق (المنطق البرمجي)، وطبقة البيانات (قاعدة البيانات).</p>
+                </div>
+            </article>
+        </div>
+
+        <!-- اختبار سريع تفاعلي -->
+        <section class="quiz-box">
+            <h3>اختبر فهمك سريعاً!</h3>
+            <p id="quiz-question">أي طبقة مسؤولة عن تخزين بيانات المستخدمين وسجلات المدرسة في تطبيق الويب ثلاثي الطبقات؟</p>
+            <div class="quiz-buttons">
+                <button onclick="checkAnswer(false)">طبقة العرض (Presentation)</button>
+                <button onclick="checkAnswer(false)">طبقة التطبيق (Application)</button>
+                <button onclick="checkAnswer(true)">طبقة البيانات (Data Tier)</button>
+            </div>
+            <p id="quiz-result"></p>
+        </section>
+    </main>
+
+    <!-- نافذة تكبير الصورة (Modal) -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close-btn">&times;</span>
+        <img class="modal-content" id="modalImg">
+        <div id="modalCaption"></div>
+    </div>
+
+    <footer>
+        <p>تم التصميم كمشروع تعليمي - تانية بكالوريا</p>
+    </footer>
+
+    <!-- ربط ملف الجافاسكريبت JS -->
+    <script src="script.js"></script>
+</body>
+</html>
